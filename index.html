@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infinity School | O Compêndio Supremo de Personal Branding</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+
+        :root {
+            --red: #e63939;
+            --black: #050505;
+            --dark-card: #0e0e0e;
+            --modal-bg: #121212;
+            --text-main: #f0f0f0;
+            --text-dim: #999;
+            --accent-green: #00ff88;
+            --accent-gold: #c5a059;
+            --font-main: 'Inter', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-main); background: var(--black); color: var(--text-main); line-height: 1.8; overflow-x: hidden; }
+
+        /* --- NAVIGATION --- */
+        nav { background: rgba(0,0,0,0.98); backdrop-filter: blur(20px); border-bottom: 2px solid var(--red); position: sticky; top: 0; z-index: 100; padding: 1.2rem 0; }
+        .nav-container { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 2rem; }
+        .nav-links { display: flex; gap: 0.2rem; overflow-x: auto; padding-bottom: 5px; }
+        .nav-link { background: none; border: none; color: var(--text-dim); cursor: pointer; font-weight: 700; padding: 10px 15px; transition: 0.3s; border-radius: 6px; white-space: nowrap; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.5px; }
+        .nav-link.active { color: white; border-bottom: 2px solid var(--red); background: rgba(230, 57, 57, 0.05); }
+
+        /* --- MAIN CONTENT --- */
+        main { max-width: 950px; margin: 5rem auto; padding: 0 2rem; }
+        .page { display: none; animation: fadeIn 0.8s cubic-bezier(0.19, 1, 0.22, 1) forwards; }
+        .page.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+
+        .ch-number { color: var(--red); font-weight: 900; font-size: 1rem; letter-spacing: 5px; margin-bottom: 1rem; display: block; }
+        h1 { font-size: 4rem; font-weight: 800; letter-spacing: -3px; line-height: 1; margin-bottom: 2.5rem; }
+        .manuscrito { font-size: 1.3rem; color: var(--accent-gold); margin-bottom: 3rem; border-left: 3px solid var(--accent-gold); padding-left: 2rem; line-height: 1.5; font-style: italic; opacity: 0.9; }
+        
+        h3 { color: var(--red); font-size: 2rem; margin: 3.5rem 0 1.5rem; letter-spacing: -1px; }
+        p { margin-bottom: 2rem; color: #d1d1d1; font-size: 1.15rem; text-align: justify; }
+
+        /* --- CARDS --- */
+        .card { background: var(--dark-card); border: 1px solid #1a1a1a; padding: 3rem; border-radius: 24px; margin-bottom: 3rem; transition: 0.5s; box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+        .card:hover { border-color: var(--red); transform: translateY(-10px); }
+        .btn-study { background: transparent; color: white; border: 1px solid var(--red); padding: 16px 32px; border-radius: 8px; font-weight: 800; cursor: pointer; font-size: 0.9rem; width: 100%; text-transform: uppercase; letter-spacing: 2px; transition: 0.3s; }
+        .btn-study:hover { background: var(--red); box-shadow: 0 0 20px rgba(230, 57, 57, 0.4); }
+
+        /* --- MODAL --- */
+        .modal-overlay { position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.99); display: none; z-index: 1000; align-items: center; justify-content: center; padding: 2rem; }
+        .modal-content { background: var(--modal-bg); max-width: 900px; width: 100%; max-height: 90vh; overflow-y: auto; border-radius: 30px; border: 1px solid #333; padding: 4rem; position: relative; box-shadow: 0 0 100px rgba(0,0,0,1); }
+        .close-modal { position: absolute; top: 30px; right: 30px; color: white; font-size: 3rem; cursor: pointer; opacity: 0.5; }
+        .close-modal:hover { opacity: 1; color: var(--red); }
+        .modal-body h2 { color: var(--red); margin-bottom: 2.5rem; font-size: 2.8rem; letter-spacing: -2px; line-height: 1; }
+        .modal-body h4 { color: var(--accent-gold); margin: 2.5rem 0 1rem; font-size: 1.4rem; border-bottom: 1px solid #222; padding-bottom: 10px; }
+        .modal-body p { font-size: 1.2rem; line-height: 1.9; color: #ccc; margin-bottom: 1.5rem; }
+        .modal-body strong { color: white; }
+
+        /* --- FOOTER --- */
+        footer { text-align: center; padding: 6rem; border-top: 1px solid #111; color: #333; letter-spacing: 2px; font-weight: 800; font-size: 0.7rem; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <strong>INFINITY <span style="color: var(--red);">SUMMIT</span></strong>
+            <div class="nav-links">
+                <button onclick="showPage(1)" class="nav-link active" id="btn1">Identidade</button>
+                <button onclick="showPage(2)" class="nav-link" id="btn2">Semiótica</button>
+                <button onclick="showPage(3)" class="nav-link" id="btn3">Autoridade</button>
+                <button onclick="showPage(4)" class="nav-link" id="btn4">Relacionamento</button>
+                <button onclick="showPage(5)" class="nav-link" id="btn5">Economia</button>
+                <button onclick="showPage(6)" class="nav-link" id="btn6">Legado</button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section id="page1" class="page active">
+            <span class="ch-number">CAPÍTULO I</span>
+            <h1>A Ontologia da Marca</h1>
+            <p class="manuscrito">"Você não é o que você diz ser, você é o que eles sentem quando seu nome é pronunciado na ausência da sua presença."</p>
+            <p>Neste nível, abandonamos o marketing superficial para entrar na ontologia — o estudo do ser. Sua marca pessoal deve ser tratada como um ecossistema vivo. Em 2026, a "fome" do público por autenticidade é saciada pela consistência entre o seu discurso técnico e sua postura ética.</p>
+            
+            <div class="card">
+                <h3>O Núcleo da Identidade</h3>
+                <p>O estudo profundo sobre como fundir seus valores pessoais com as necessidades do mercado global, utilizando a matriz de diferenciação radical.</p>
+                <button class="btn-study" onclick="openModal('modal-identidade')">Aprofundar Estudo: Identidade</button>
+            </div>
+        </section>
+
+        <section id="page2" class="page">
+            <span class="ch-number">CAPÍTULO II</span>
+            <h1>Semiótica Visual</h1>
+            <p class="manuscrito">"O olho humano lê símbolos antes de processar textos. Sua estética deve ser um código de barras de autoridade."</p>
+            <div class="card">
+                <h3>Decodificação Visual</h3>
+                <p>Entenda como cada ângulo de foto, tom de cor e escolha tipográfica envia um comando direto para o subconsciente do seu cliente.</p>
+                <button class="btn-study" onclick="openModal('modal-semiotica')">Aprofundar Estudo: Semiótica</button>
+            </div>
+        </section>
+
+        <section id="page3" class="page">
+            <span class="ch-number">CAPÍTULO III</span>
+            <h1>A Máquina de Autoridade</h1>
+            <div class="card">
+                <h3>Engenharia de Conteúdo</h3>
+                <p>O conteúdo não serve para ensinar, serve para validar que você detém o conhecimento. Aprenda a hierarquia da informação estratégica.</p>
+                <button class="btn-study" onclick="openModal('modal-autoridade')">Aprofundar Estudo: Autoridade</button>
+            </div>
+        </section>
+
+        <section id="page4" class="page">
+            <span class="ch-number">CAPÍTULO IV</span>
+            <h1>O Capital Relacional</h1>
+            <div class="card">
+                <h3>Networking de Camada Zero</h3>
+                <p>Como entrar em círculos sociais e profissionais onde o acesso é restrito e a moeda de troca é puramente intelectual e estratégica.</p>
+                <button class="btn-study" onclick="openModal('modal-relacional')">Aprofundar Estudo: Relacionamento</button>
+            </div>
+        </section>
+
+        <section id="page5" class="page">
+            <span class="ch-number">CAPÍTULO V</span>
+            <h1>A Economia da Atenção</h1>
+            <div class="card">
+                <h3>Monetização Premium</h3>
+                <p>Como estruturar preços que não refletem o seu tempo, mas sim o risco que você remove e o lucro que você gera para o seu cliente.</p>
+                <button class="btn-study" onclick="openModal('modal-economia')">Aprofundar Estudo: Economia</button>
+            </div>
+        </section>
+
+        <section id="page6" class="page">
+            <span class="ch-number">CONCLUSÃO</span>
+            <h1>O Manifesto do Sucesso</h1>
+            <p>O objetivo final não é apenas o sucesso financeiro, mas a **imortalidade profissional**. Uma marca bem construída torna-se um legado que sobrevive às tendências e flutuações de mercado.</p>
+            
+            <div class="card" style="background: linear-gradient(135deg, #111, #000); border: 2px solid var(--accent-gold);">
+                <h3 style="color: var(--accent-gold);">O Veredito</h3>
+                <p>Para aprender, você deve aplicar. O conteúdo sem ação é veneno mental. Sua missão agora é escolher um dos capítulos acima, abrir os detalhes técnicos e implementar a primeira mudança na sua presença digital em menos de 24 horas.</p>
+                <p style="font-weight: 800; color: white;">A fome de conteúdo é saciada pela excelência do resultado.</p>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal-overlay" id="modal-identidade">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div class="modal-body">
+                <h2>O Tratado da Identidade Ontológica</h2>
+                <p>Para construir uma marca que ressoe, você precisa entender a **Lei da Singularidade**. No mercado saturado de 2026, ser "bom" é o requisito mínimo; ser "único" é a estratégia de sobrevivência.</p>
+                
+                <h4>A Fusão Homem-Máquina (GEO)</h4>
+                <p>Suas informações devem ser estruturadas para serem lidas por **Sistemas de Recomendação Baseados em IA**. Isso significa que sua Bio, seu portfólio e suas postagens devem conter entidades semânticas claras. Se você é um "Desenvolvedor Full-Stack", a IA deve encontrar em seu histórico referências a projetos complexos, contribuições no GitHub e discussões em fóruns técnicos. A IA valida a sua identidade através da sua pegada digital histórica.</p>
+
+                <h4>O Conceito de IKI-BRAND</h4>
+                <p>Sua marca deve equilibrar quatro pilares: O que você ama (Paixão), O que você é excelente (Vulnerabilidade técnica), O que o mundo precisa (Demanda) e O que as pessoas pagam (Rentabilidade). Onde esses quatro círculos se cruzam, nasce o seu **DNA de Marca**.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-semiotica">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div class="modal-body">
+                <h2>Semiótica: A Linguagem Silenciosa</h2>
+                <p>A semiótica é o estudo dos signos. No Branding, tudo comunica. O relógio que você usa, o fundo da sua videochamada, a fonte do seu site — tudo está contando uma história.</p>
+
+                <h4>Geometria da Autoridade</h4>
+                <p>Linhas retas e angulares (quadrados e triângulos) transmitem força, precisão e estabilidade. Linhas curvas transmitem empatia, criatividade e fluidez. Se você vende segurança (ex: Cibersegurança), sua marca deve ser angular. Se vende design de moda, deve ser fluida.</p>
+
+                <h4>O Contraste da Raridade</h4>
+                <p>Marcas de elite usam espaços vazios. Quanto mais informações você tenta "empurrar" para o cliente, menos valioso você parece. O luxo é silencioso. Deixe sua marca respirar. O minimalismo não é uma escolha estética; é uma declaração de que você não precisa implorar por atenção.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-autoridade">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div class="modal-body">
+                <h2>Engenharia de Autoridade e Prova Social</h2>
+                <p>A autoridade não é dada, ela é extraída da percepção do outro. Existem três tipos de autoridade que você deve dominar:</p>
+
+                <h4>1. Autoridade de Especialista</h4>
+                <p>Provada através de certificações, prêmios e, principalmente, pela capacidade de explicar conceitos difíceis de forma simples. **Quem ensina, domina.**</p>
+
+                <h4>2. Autoridade de Resultados</h4>
+                <p>Provada através de estudos de caso. Não diga "eu sou bom", diga "eu gerei 30% de aumento de receita para o cliente X usando a técnica Y". O mercado ignora promessas, mas se curva diante de dados.</p>
+
+                <h4>3. Autoridade por Associação</h4>
+                <p>Com quem você anda? Em quais eventos você palestra? Quais logos estão no seu site? O cérebro humano usa atalhos: se você está ao lado de grandes nomes, você é um deles. É o **Efeito de Transferência de Prestígio**.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-relacional">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div class="modal-body">
+                <h2>O Protocolo de Capital Relacional</h2>
+                <p>Networking de alto nível não acontece em eventos de troca de cartões. Acontece em ambientes de **Valor Intelectual Compartilhado**.</p>
+
+                <h4>A Abordagem do Cavalo de Troia</h4>
+                <p>Quer se conectar com um CEO? Não peça um café. Envie um relatório gratuito sobre uma falha que você encontrou no sistema dele, junto com a solução. O valor que você entrega abre a porta. A sua competência mantém a porta aberta.</p>
+
+                <h4>A Gestão da Reputação (Anti-Crise)</h4>
+                <p>Em 2026, um print pode destruir dez anos de marca. A melhor gestão de crise é a **transparência radical**. Se errar, assuma rápido, corrija publicamente e mostre o que aprendeu. O público perdoa o erro humano, mas odeia a arrogância corporativa.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-economia">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div class="modal-body">
+                <h2>Economia de Valor: Além da Hora-Homem</h2>
+                <p>Vender horas é o caminho para o esgotamento. Vender valor é o caminho para a riqueza.</p>
+
+                <h4>A Equação do Preço</h4>
+                <p>Preço = (Magnitude do Problema + Risco de Não Resolver) / Sua Raridade no Mercado. Se você é o único que sabe resolver um problema de 1 milhão de reais, cobrar 100 mil é barato. Pare de olhar para os seus custos e comece a olhar para o **lucro do cliente**.</p>
+
+                <h4>Escalabilidade da Marca</h4>
+                <p>Crie ativos que trabalhem por você. Cursos, livros, softwares ou metodologias licenciáveis. Sua marca pessoal deve se tornar um **selo de qualidade** que valide produtos, permitindo que você ganhe dinheiro dormindo.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        INFINITY SCHOOL | O TRATADO SUPREMO DO PERSONAL BRANDING | 2026
+    </footer>
+
+    <script>
+        function showPage(n) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-link').forEach(b => b.classList.remove('active'));
+            document.getElementById('page' + n).classList.add('active');
+            document.getElementById('btn' + n).classList.add('active');
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        function openModal(id) {
+            document.getElementById(id).style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.querySelectorAll('.modal-overlay').forEach(m => m.style.display = 'none');
+            document.body.style.overflow = 'auto';
+        }
+
+        window.onclick = function(event) {
+            if (event.target.className === 'modal-overlay') { closeModal(); }
+        }
+    </script>
+</body>
+</html>
